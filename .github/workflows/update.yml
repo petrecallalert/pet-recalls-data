@@ -1,0 +1,39 @@
+name: Daily data update
+
+on:
+  schedule:
+    - cron: "37 12 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the latest CSV
+        run: |
+          mkdir -p data
+          curl -sSf -o data/recalls.new.csv https://petrecallalert.com/data/recalls.csv
+          head -1 data/recalls.new.csv | grep -q '^announced_date,title' || { echo "Unexpected file"; exit 1; }
+          lines=$(wc -l < data/recalls.new.csv)
+          [ "$lines" -gt 100 ] || { echo "Too few rows: $lines"; exit 1; }
+          mv data/recalls.new.csv data/recalls.csv
+      - name: Add the license text if missing
+        run: |
+          [ -f LICENSE ] || curl -sSf -o LICENSE https://creativecommons.org/licenses/by/4.0/legalcode.txt
+          head -1 LICENSE | grep -q '^Attribution 4.0 International' || { echo "Unexpected license file"; exit 1; }
+      - name: Update the record count in the README
+        run: |
+          n=$(($(python3 -c "import csv;print(sum(1 for _ in csv.reader(open('data/recalls.csv',encoding='utf-8'))))") - 1))
+          newest=$(python3 -c "import csv;r=list(csv.DictReader(open('data/recalls.csv',encoding='utf-8')));print(max(x['announced_date'] for x in r if x['announced_date']))")
+          sed -i -E "s/^- \*\*Records:\*\* [0-9,]+ recalls and safety notices, March 18, 2011 to [A-Za-z]+ [0-9]+, [0-9]{4}/- **Records:** $n recalls and safety notices, March 18, 2011 to $(date -d "$newest" '+%B %-d, %Y')/" README.md
+      - name: Commit if anything changed
+        run: |
+          git config user.name "PetRecallAlert data bot"
+          git config user.email "admin@petrecallalert.com"
+          git add data/recalls.csv README.md LICENSE
+          git diff --cached --quiet || git commit -m "Daily data update"
+          git push
