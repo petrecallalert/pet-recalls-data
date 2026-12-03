@@ -3,7 +3,7 @@
 Every U.S. pet food, treat, medicine, and supply recall published at [PetRecallAlert.com](https://petrecallalert.com/?from=github), in one CSV file. Each record was checked by a person against the official notice before it was published, and each one links to its page on the site, which links to the official notice.
 
 - **File:** [`data/recalls.csv`](data/recalls.csv)
-- **Records:** 807 recalls and safety notices, March 18, 2011 to November 27, 2026 (updated daily)
+- **Records:** 808 recalls and safety notices, March 18, 2011 to December 1, 2026 (updated daily)
 - **Pets covered:** dogs, cats, birds, fish, reptiles, rabbits and small pets, horses, and farm animals
 - **Sources:** FDA (animal and veterinary recalls and the Enforcement Report), CPSC, company notices, and independent safety warnings
 - **License:** free to use for any purpose, including commercial use, with credit to PetRecallAlert.com ([Creative Commons Attribution 4.0](LICENSE))
