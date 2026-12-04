@@ -3,8 +3,8 @@
 Every U.S. pet food, treat, medicine, and supply recall published at [PetRecallAlert.com](https://petrecallalert.com/?from=github), in one CSV file. Each record was checked against the official notice before it was published, and each one links to its page on the site, which links to the official notice.
 
 - **File:** [`data/recalls.csv`](data/recalls.csv)
-- **Records:** 808 recalls and safety notices, March 18, 2011 to December 1, 2026 (updated daily)
-- **Pets covered:** dogs, cats, birds, fish, reptiles, rabbits and small pets, horses, and farm animals
+- **Records:** more than 800 recalls and safety notices since March 18, 2011 (updated daily)
+- **Pets covered:** dogs, cats, birds, fish, reptiles, rabbits and small pets, horses and farm animals, primates, and exotic pets
 - **Sources:** FDA (animal and veterinary recalls and the Enforcement Report), CPSC, company notices, and independent safety warnings
 - **License:** free to use for any purpose, including commercial use, with credit to PetRecallAlert.com ([Creative Commons Attribution 4.0](LICENSE))
 
@@ -20,7 +20,7 @@ Want an email when a new recall matches your pets or the brands you buy? [Free r
 | source | Who announced it: `FDA`, `CPSC`, `Company` (a notice on the maker's or seller's own site), or `Other` |
 | company | The company named in the notice |
 | brands | Brand names, separated by semicolons |
-| pets | Animals it applies to, separated by semicolons (dog, cat, bird, fish, small_pet, reptile, farm) |
+| pets | Animals it applies to, separated by semicolons (dog, cat, bird, fish, small_pet, reptile, farm, primate, exotic; `other` means the notice names no animal) |
 | product_type | `food_treats`, `drugs_supplements`, `supplies`, `vaccines_biologics`, or `pesticides` |
 | reason | Why it was recalled, in plain words, from the official notice |
 | where_sold | States and stores, copied from the official notice |
