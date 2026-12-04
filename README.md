@@ -1,6 +1,6 @@
 # U.S. Pet Recalls Dataset
 
-Every U.S. pet food, treat, medicine, and supply recall published at [PetRecallAlert.com](https://petrecallalert.com/?from=github), in one CSV file. Each record was checked by a person against the official notice before it was published, and each one links to its page on the site, which links to the official notice.
+Every U.S. pet food, treat, medicine, and supply recall published at [PetRecallAlert.com](https://petrecallalert.com/?from=github), in one CSV file. Each record was checked against the official notice before it was published, and each one links to its page on the site, which links to the official notice.
 
 - **File:** [`data/recalls.csv`](data/recalls.csv)
 - **Records:** 808 recalls and safety notices, March 18, 2011 to December 1, 2026 (updated daily)
